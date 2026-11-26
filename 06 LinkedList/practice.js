@@ -20,6 +20,4 @@ function reverseKGroup(head, k) {
   }
 
   head.next = reverseKGroup(current, k);
-
-  return prev;
 }

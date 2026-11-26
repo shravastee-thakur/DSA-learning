@@ -1,9 +1,25 @@
-// arr = [1, 2, 3, 4, 5];
+var decodeString = function (s) {
+  let stack = [];
+  let currentString = "";
+  let currentNum = 0;
 
-function sumArr(arr) {
-  let sum = arr.reduce((a, b) => a + b * 2, 0);
+  for (let i = 0; i < s.length; i++) {
+    let char = s[i];
 
-  return sum;
-}
+    if (!isNaN(char)) {
+      currentNum = currentNum * 10 + Number(char);
+    } else if (char === "[") {
+      stack.push([currentString, currentNum]);
+      currentString = "";
+      currentNum = 0;
+    } else if (char === "]") {
+      let [prevString, multiplier] = stack.pop();
+      currentString = prevString + currentString.repeat(multiplier);
+    } else {
+      currentString += char;
+    }
+  }
 
-console.log(sumArr([1, 2, 3, 4, 5]));
+  return currentString;
+};
+console.log("Test 1:", decodeString("3[a]2[bc]"));

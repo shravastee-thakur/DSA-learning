@@ -11,5 +11,3 @@ function findWordsContaining(word, char) {
   }
   return resultIndices;
 }
-
-console.log(findWordsContaining(["leet", "code"], "e"));
