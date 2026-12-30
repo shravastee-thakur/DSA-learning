@@ -1,14 +1,21 @@
-function copyNonZero(nums) {
-  let result = [];
+function numRescueBoats(people, limit) {
+  people.sort((a, b) => a - b);
 
-  for (let fast = 0; fast < nums.length; fast++) {
-    if (nums[fast] !== 0) {
-      result.push(nums[fast]);
+  let left = 0;
+  let right = people.lenght - 1;
+  let boats = 0;
+
+  while (left <= right) {
+    if (people[left] + people[right] <= limit) {
+      left++;
+      right--;
+    } else {
+      right--;
     }
+    boats++;
   }
 
-  return result;
+  return boats;
 }
 
-console.log(copyNonZero([0, 1, 0, 3, 12]));
-// [1,3,12]
+console.log(numRescueBoats([3, 2, 2, 1], 3));

@@ -467,7 +467,6 @@ var findTheWinner = function (n, k) {
   for (let i = 1; i <= n; i++) {
     queue.push(i);
   }
-
   // 2. Play the game until only 1 person is left
   while (queue.length > 1) {
     // Step A: The "Duck" phase.
